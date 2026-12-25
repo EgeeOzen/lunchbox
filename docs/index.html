@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<title>Lunchbox</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
+      <rect width="96" height="96" rx="22" fill="var(--accent)"/>
+      <rect x="14" y="30" width="68" height="46" rx="9" fill="#fff8ea"/>
+      <rect x="14" y="20" width="68" height="16" rx="7" fill="#f4efe6"/>
+      <line x1="48" y1="40" x2="48" y2="72" stroke="#e8d9bf" stroke-width="3"/>
+      <circle cx="31" cy="56" r="9" fill="#e9a23b"/><rect x="55" y="46" width="19" height="19" rx="5" fill="#6aa86f"/>
+    </svg>
+    <div>
+      <h1>Lunchbox</h1>
+      <p id="subtitle">A daily number puzzle for your lunch break</p>
+    </div>
+  </header>
+
+  <section id="intro" hidden>
+    <p class="lead">Make the target number. Use each number once, with + &minus; &times; &divide;. Three short puzzles, about three minutes.</p>
+    <button id="start" class="primary">Start today's puzzles</button>
+    <details>
+      <summary>How it works</summary>
+      <ul>
+        <li>Tap a number, then an operation, then another number. They merge into one tile.</li>
+        <li>Every result must be a whole number above zero.</li>
+        <li>Stuck? Ask for a hint, or give up and see one way to do it.</li>
+        <li>The puzzles adapt to you: solve quickly and the next one is harder.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="play" hidden>
+    <div class="status">
+      <span id="progress" class="pips" aria-label="Puzzle progress"></span>
+      <span id="tier" class="badge"></span>
+      <span id="timer" class="timer" aria-label="Time">0:00</span>
+    </div>
+    <div class="target" id="target-card" aria-live="polite">
+      <span class="label">Target</span>
+      <span id="target">0</span>
+    </div>
+    <div id="tiles" class="tiles" role="group" aria-label="Numbers"></div>
+    <div id="ops" class="ops" role="group" aria-label="Operations"></div>
+    <ol id="moves" class="moves" aria-label="Your moves"></ol>
+    <p id="message" class="message" aria-live="polite"></p>
+    <div class="actions">
+      <button id="undo">Undo</button>
+      <button id="reset">Reset</button>
+      <button id="hint">Hint</button>
+      <button id="giveup">Give up</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h2 id="done-title">Nicely done</h2>
+    <ol id="summary" class="summary"></ol>
+    <p id="streak" class="streak"></p>
+    <pre id="share-text" class="share" aria-label="Your result"></pre>
+    <button id="share" class="primary">Share result</button>
+    <p class="next" id="next"></p>
+  </section>
+</main>
+<footer>
+  <p>No accounts, no ads. Your progress stays on this device.</p>
+</footer>
+<script src="game.js"></script>
+</body>
+</html>
